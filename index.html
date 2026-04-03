@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CH Master Data · Assistente de Mapeamento</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+
+<div id="login-screen">
+  <div class="l-left">
+    <div class="l-content">
+      <div class="l-logo">
+        <div class="l-logo-main">CH Master Data</div>
+        <div class="l-logo-sub">Astrein · Gestão de Dados Mestres</div>
+      </div>
+      <p class="l-tagline">Assistente inteligente para mapeamento de fluxo de projetos de integração</p>
+      <div class="l-badge">✦ Powered by Google Gemini AI</div>
+      <div class="l-stats">
+        <div class="l-stat"><div class="l-stat-n">+1.000</div><div class="l-stat-l">projetos</div></div>
+        <div class="l-stat"><div class="l-stat-n">+250</div><div class="l-stat-l">clientes</div></div>
+        <div class="l-stat"><div class="l-stat-n">98%</div><div class="l-stat-l">retenção</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="l-right">
+    <div class="l-form">
+      <h2>Bem-vindo</h2>
+      <p>Acesse o assistente CH Master Data</p>
+      <div id="login-error" class="alert alert-error" style="display:none"></div>
+      <div id="register-error" class="alert alert-error" style="display:none"></div>
+      <div id="success-msg" class="alert alert-success" style="display:none"></div>
+
+      <!-- LOGIN FORM -->
+      <div id="form-login">
+        <div class="fg">
+          <label>E-mail</label>
+          <input type="email" id="login-email" placeholder="seu@email.com.br" autocomplete="email">
+        </div>
+        <div class="fg">
+          <label>Senha</label>
+          <input type="password" id="login-pass" placeholder="••••••••" autocomplete="current-password"
+            onkeydown="if(event.key==='Enter')doLogin()">
+        </div>
+        <button class="btn-primary" onclick="doLogin()" id="btn-login">Entrar</button>
+        <div class="l-divider"><span>ou</span></div>
+        <button class="btn-secondary" onclick="showRegister()">Criar conta</button>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="form-register" style="display:none">
+        <div class="fg">
+          <label>Nome completo</label>
+          <input type="text" id="reg-nome" placeholder="Seu nome">
+        </div>
+        <div class="fg">
+          <label>Empresa</label>
+          <input type="text" id="reg-empresa" placeholder="Nome da empresa">
+        </div>
+        <div class="fg">
+          <label>E-mail</label>
+          <input type="email" id="reg-email" placeholder="seu@email.com.br">
+        </div>
+        <div class="fg">
+          <label>Senha</label>
+          <input type="password" id="reg-pass" placeholder="Mínimo 6 caracteres">
+        </div>
+        <button class="btn-primary" onclick="doRegister()" id="btn-register">Criar conta</button>
+        <div class="l-divider"><span>ou</span></div>
+        <button class="btn-secondary" onclick="showLogin()">Já tenho conta</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
